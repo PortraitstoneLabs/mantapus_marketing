@@ -10,20 +10,26 @@ export default function Contact() {
   async function send(e) {
     e.preventDefault()
     const form = e.currentTarget
+    const data = new FormData(form)
     const env = import.meta.env
     setStatus('Sending…')
     try {
-      await emailjs.sendForm(env.VITE_EMAILJS_SERVICE_ID, env.VITE_EMAILJS_TEMPLATE_ID,        
+      await emailjs.send(
+        env.VITE_EMAILJS_SERVICE_ID,
+        env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
-          to_name: "mantapusmarketing",
-          from_email: form.email,
-          to_email: "theportraitstone@gmail.com",
-          message: form.message,
-        }, form, { publicKey: env.VITE_EMAILJS_PUBLIC_KEY })
+          from_name: data.get('from_name'),
+          from_email: data.get('reply_to'),
+          to_name: 'mantapusmarketing',
+          to_email: 'theportraitstone@gmail.com',
+          message: data.get('message'),
+        },
+        { publicKey: env.VITE_EMAILJS_PUBLIC_KEY },
+      )
       form.reset()
       setStatus('Message sent.')
-    } catch {
+    } catch (err) {
+      console.error('EmailJS error:', err)
       setStatus('Your message was not sent. Please try again later.')
     }
   }
