@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #1d3b8b; --color-marker: #b92d39; --color-mantis: #3f8a24;
+  --color-board: #fdfdfc; --color-text: #17181c;
+  --font-hand: "Patrick Hand", cursive; --font-body: "Atkinson Hyperlegible", sans-serif;
+}
+body { @apply bg-board text-text font-body text-lg leading-relaxed; }
+h1, h2 { @apply font-hand text-ink leading-tight; }
+h1 { font-size: clamp(2.8rem, 7vw, 5rem); }
+h2 { @apply text-4xl mb-6; }
+.btn { @apply inline-block font-hand text-2xl bg-ink text-white px-6 py-3 rounded-md hover:bg-marker cursor-pointer disabled:opacity-60; }
+.field { @apply w-full border-2 border-ink rounded-md p-3 bg-white; }
+:focus-visible { outline: 3px solid var(--color-mantis); outline-offset: 3px; }
