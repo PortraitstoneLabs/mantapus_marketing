@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom'
 import Pendulum from './Pendulum'
 import Contact from './Contact'
 import Heading3D from './Heading3D'
+import Puzzle from './Puzzle'
 import { meditations, sway } from './content'
 import './index.css'
 
@@ -51,9 +52,11 @@ createRoot(document.getElementById('root')).render(
           </Link>
           <NavLink to="/" className="aria-[current=page]:text-marker">Framework</NavLink>
           <NavLink to="/meditations" className="aria-[current=page]:text-marker">Meditations</NavLink>
+          <NavLink to="/puzzle" className="aria-[current=page]:text-marker">Puzzle</NavLink>
         </nav>
         <Routes>
           <Route path="/meditations" element={<Meditations />} />
+          <Route path="/puzzle" element={<Puzzle />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>
